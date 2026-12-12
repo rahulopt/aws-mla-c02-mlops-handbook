@@ -1,0 +1,13 @@
+.venv/
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+.env
+.env.*
+!.env.example
+.aws/
+*.pem
+*.key
+data/private/
+*.tfstate
+*.tfstate.*

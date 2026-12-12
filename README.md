@@ -1,2 +1,15 @@
-# aws-mla-c02-mlops-handbook
-AWS MLA-C02 preparation, hands-on ML experiments, MLOps architectures, GenAI and Agentic AI implementations.
+# AWS MLA-C02 & MLOps Handbook
+
+A 15-day learning journal for AWS ML engineering: concepts, internal mechanisms, hands-on experiments, architecture decisions and exam-style practice. Independent study material, not official exam questions.
+
+## Start here
+- [15-day roadmap](ROADMAP.md)
+- [Progress](PROGRESS.md)
+- [Day 01 — Data preparation](daily-learning/day-01.md)
+- [Day 01 lab — OOF target encoding](domain-01-data-preparation/exercises/oof_target_encoding.py)
+- [Mistake log](mistake-log/README.md)
+
+## Workflow
+Study → implement → test → document mistakes → review PR → merge. Mark work complete only after evidence is recorded. Never commit credentials, client data, or private datasets. Prefer local labs and check AWS charges before cloud deployment.
+
+Capstone: predict-then-optimize inventory using reproducible forecasting, governed deployment and monitoring.
