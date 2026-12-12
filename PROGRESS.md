@@ -2,7 +2,7 @@
 
 | Day | Status | Actual hours | Attempted | Correct | Evidence / notes |
 |---|---|---:|---:|---:|---|
-| 01 | In progress | — | — | — | [Starter notes](daily-learning/day-01.md) |
+| 01 | Content prepared; revision pending | — | — | — | [Full notes](daily-learning/day-01.md); notebook and practice bank prepared, learner execution not confirmed. |
 | 02 | Not started | — | — | — | — |
 | 03 | Not started | — | — | — | — |
 | 04 | Not started | — | — | — | — |
