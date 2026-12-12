@@ -1,6 +1,6 @@
 # Day 01 — Storage, ingestion and feature engineering
 
-Status: study material prepared; learner revision, lab execution and assessment pending. Scope: Domain 1 tasks 1.1–1.2 of the study handbook. Feature Store, data quality and GenAI data preparation are covered on Day 02.
+Status: study material and worked local experiments prepared; learner reading and assessment pending. Scope: Domain 1 tasks 1.1–1.2 of the study handbook. Feature Store, data quality and GenAI data preparation are covered on Day 02.
 
 ## 1. Storage and ML I/O
 
@@ -101,9 +101,23 @@ flowchart TD
   E --> H
 ```
 
-## 7. Local practice
+## 7. Worked local experiments
 
-[Run the full Day 01 notebook](../domain-01-data-preparation/notebooks/day-01-data-preparation.ipynb). Use synthetic data only. It demonstrates file formats, event deduplication, window aggregation, imputation, scaling, encoding, PCA and OOF leakage checks. The optional Parquet example needs pyarrow. No paid cloud resources are created. AWS-specific behavior is explained and illustrated, not measured by the local lab.
+[Open the full Day 01 notebook](../domain-01-data-preparation/notebooks/day-01-data-preparation.ipynb). Use synthetic data only. It demonstrates file formats, event deduplication, window aggregation, imputation, scaling, encoding, PCA and OOF leakage checks. The optional Parquet example needs pyarrow. No paid cloud resources are created. AWS-specific behavior is explained and illustrated, not measured by the local lab.
+
+### Executed results
+
+| Experiment | Observed result |
+|---|---|
+| Illustrative I/O | 50 min per pass at assumed 5 GB/s; 40 uncached passes = 2,000 min (not a benchmark) |
+| Event deduplication | 6 input rows → 5 unique events; total quantity 20; replay leaves aggregate unchanged |
+| File formats | CSV 107,081 bytes; JSONL 397,062 bytes for the synthetic dataset; Parquet skipped (pyarrow unavailable) |
+| Scaling | Standardized 40 to 2.44949; min-max 40 to 1.5; L2 [3,4] to [0.6,0.8] |
+| PCA | First component explains approximately 99.958% of training variance in this deliberately correlated example |
+| Target encoding | Own-label invariance and unseen-category fallback assertions passed |
+| Smoothing | m=1: 0.64; m=6: 0.42; m=100: 0.221154, approaching prior 0.20 |
+
+All eight code blocks ran in order using a shared local Python namespace; outputs are captured in the notebook. Optional Parquet execution and live AWS behavior are not validated. These are assistant-run examples, not learner scores.
 
 ## 8. Revision and assessment (later)
 - [20-question practice bank](../practice-questions/day-01.md): 10 MCQ + 10 MSQ.

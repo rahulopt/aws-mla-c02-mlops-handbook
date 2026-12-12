@@ -2,7 +2,7 @@
 
 | Day | Status | Actual hours | Attempted | Correct | Evidence / notes |
 |---|---|---:|---:|---:|---|
-| 01 | Content prepared; revision pending | — | — | — | [Full notes](daily-learning/day-01.md); notebook and practice bank prepared, learner execution not confirmed. |
+| 01 | Material and local labs ready; reading pending | — | — | — | [Full notes](daily-learning/day-01.md); eight code blocks executed by assistant, optional Parquet skipped; learner assessment unattempted. |
 | 02 | Not started | — | — | — | — |
 | 03 | Not started | — | — | — | — |
 | 04 | Not started | — | — | — | — |
