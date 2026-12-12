@@ -22,6 +22,10 @@ Training time is constrained by data delivery, compute and synchronization. With
 | FastFile | Exposes S3 objects through a filesystem interface; reads on demand | File-based readers, avoiding complete upfront download | Access pattern, small-file overhead and support constraints |
 | FSx for Lustre input | Shared high-throughput filesystem mounted by training workers | Repeated distributed reads or data larger than convenient local disk | Cost and provisioning |
 
+![SageMaker training input modes](../architectures/day-01/sagemaker-training-input-modes.svg)
+
+*Figure 1. File, Pipe and FastFile differ in how S3 data reaches the training container.*
+
 Data distribution: FullyReplicated supplies the complete channel to each training instance; ShardedByS3Key distributes S3 objects across instances. For 80 equal objects and 4 workers, an ideal balanced assignment is 20 objects each. Uneven object sizes can cause stragglers; fewer objects than workers can leave workers without input. Input sharding is not gradient synchronization: the training algorithm still needs appropriate distributed sampling and communication.
 
 ## 3. Batch and streaming ingestion
@@ -38,6 +42,13 @@ Data distribution: FullyReplicated supplies the complete channel to each trainin
 
 Event time = when business event occurred. Processing time = when the system processes it. Watermarks estimate event-time progress; late arrivals need an explicit policy. Checkpoints preserve operator progress/state, but retries can replay records; end-to-end exactly-once requires compatible source, processing and sink semantics. Deduplicate stable event IDs and write idempotently. Choose partition keys that distribute load; monitor lag, skew, throttling and small files.
 
+![Streaming feature preparation architecture](../architectures/day-01/streaming-feature-preparation.svg)
+
+*Figure 2. Streaming feature preparation. Solid arrows indicate primary data flow; dashed red arrow indicates a quarantine route. Glue Data Catalog describes S3 tables for Athena.*
+
+<details>
+<summary>Editable Mermaid source</summary>
+
 ```mermaid
 flowchart LR
   A[Order events] --> B[Kinesis Data Streams]
@@ -48,6 +59,8 @@ flowchart LR
   E --> G[SageMaker training]
   C --> H[Quarantine invalid events]
 ```
+
+</details>
 
 For inventory features, aggregate quantity per SKU and hour; do not use future events for a historical forecast. Glue handles historical backfills and reconciliation.
 
@@ -89,6 +102,13 @@ TE(c) = (sum of category targets + m × training prior)/(category count + m). Fo
 
 Five-fold OOF: split independent training rows into F1–F5. For each held-out fold fit both category statistics and global prior using the other four folds, then transform the held-out rows. Concatenate the OOF values to train the estimator. Fit a final mapping on all training data for validation/test/inference. For grouped or temporal data use group-aware or forward-only splits; initial temporal rows may need a prior from earlier data or exclusion. For outer CV, do this procedure inside each outer training fold, never across the outer validation rows.
 
+![Leakage-safe target encoding architecture](../architectures/day-01/leakage-safe-target-encoding.svg)
+
+*Figure 3. OOF features train the estimator; a full-training encoder transforms held-out and future rows.*
+
+<details>
+<summary>Editable Mermaid source</summary>
+
 ```mermaid
 flowchart TD
   A[Raw dataset] --> B[Train / validation / test split]
@@ -100,6 +120,8 @@ flowchart TD
   G --> H[Evaluate or predict]
   E --> H
 ```
+
+</details>
 
 ## 7. Worked local experiments
 

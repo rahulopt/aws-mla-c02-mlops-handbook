@@ -5,6 +5,7 @@ A 15-day learning journal for AWS ML engineering: concepts, internal mechanisms,
 ## Start here
 - [15-day roadmap](ROADMAP.md)
 - [Progress](PROGRESS.md)
+- [Visual architecture atlas](architectures/README.md)
 - [Day 01 — Data preparation](daily-learning/day-01.md)
 - [Day 01 reading guide](daily-learning/day-01-reading-guide.md)
 - [Day 01 full notebook](domain-01-data-preparation/notebooks/day-01-data-preparation.ipynb)
